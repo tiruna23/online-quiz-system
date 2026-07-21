@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>View Quiz</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<div class="d-flex justify-content-between mb-3">
+
+<h3>Quiz List</h3>
+
+<a href="/add-quiz" class="btn btn-success">
+Add Quiz
+</a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+
+<tr>
+<th>ID</th>
+<th>Category</th>
+<th>Title</th>
+<th>Duration</th>
+<th>Total Marks</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<% quizzes.forEach(quiz => { %>
+
+<tr>
+
+<td><%= quiz.id %></td>
+<td><%= quiz.category_name %></td>
+<td><%= quiz.title %></td>
+<td><%= quiz.duration %> Minutes</td>
+<td><%= quiz.total_marks %></td>
+
+<td>
+
+<a
+href="/delete-quiz/<%= quiz.id %>"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Delete this quiz?')">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>
